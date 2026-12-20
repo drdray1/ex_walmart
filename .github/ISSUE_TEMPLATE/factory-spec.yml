@@ -1,0 +1,61 @@
+name: Factory spec
+description: Spec for the dark code factory (implemented and verified without steering).
+title: "[factory] "
+labels: ["factory"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write a spec that can be implemented and checked **without asking questions**.
+        Assume the implementer has no context beyond this issue and the codebase:
+        state exactly what to build, what counts as done, and how each claim can be verified.
+        Anything the implementer would have to guess or ask about belongs in this spec.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist when this is done? One concrete outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-Goals
+      description: What is explicitly out of scope, so the implementer does not creep beyond the goal?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: >-
+        One checkable statement per line: inputs, outputs, error shapes,
+        request paths/params. Each line must be verifiable without interpretation.
+      value: |
+        - [ ] given <input>, <call> returns <output>
+        - [ ] given <input>, <call> returns {:error, <shape>}
+        - [ ] POST <path> with <params> responds <status/body>
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: >-
+        Stable public API, no new deps, no network in tests, or any other
+        rule the implementation must not violate.
+      value: |
+        - Public API is stable; do not change existing module/function signatures.
+        - No new dependencies.
+        - No network access in tests.
+    validations:
+      required: false
+  - type: textarea
+    id: holdout-hint
+    attributes:
+      label: Holdout Hint
+      description: >-
+        Edge cases a hidden holdout should cover. Describe them, never paste
+        holdout code.
+    validations:
+      required: false
