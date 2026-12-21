@@ -44,10 +44,12 @@ body:
       description: >-
         Stable public API, no new deps, no network in tests, or any other
         rule the implementation must not violate.
+        New/changed modules must keep overall coverage at or above the project's threshold (coveralls.json / mix.exs test_coverage). Add tests for every new module. Report coverage before and after in the PR body.
       value: |
         - Public API is stable; do not change existing module/function signatures.
         - No new dependencies.
         - No network access in tests.
+        - New/changed modules must keep overall coverage at or above the project's threshold (coveralls.json / mix.exs test_coverage). Add tests for every new module. Report coverage before and after in the PR body.
     validations:
       required: false
   - type: textarea
